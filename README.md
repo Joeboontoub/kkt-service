@@ -11,6 +11,9 @@
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
   <img src="https://img.shields.io/badge/Firebase-Hosting-FFCA28?logo=firebase&logoColor=black" alt="Firebase Hosting">
+  <br>
+  <a href="https://github.com/Joeboontoub/kkt-service/actions/workflows/ci.yml"><img src="https://github.com/Joeboontoub/kkt-service/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20(code%20only)-blue" alt="License: MIT (code only)"></a>
 </p>
 
 <p align="center">
@@ -87,6 +90,7 @@ firebase deploy --only hosting   # หลัง build แล้ว (เปลี
 | `assets/images-original/` | รูปต้นฉบับ (ไม่ขึ้นเว็บ) |
 | `public/images/` | รูป WebP ที่ขึ้นเว็บ |
 | `docs/` | รูปที่ใช้ใน README |
+| `.github/` | CI, Dependabot, CODEOWNERS, template ของ PR และ issue (สองภาษา) |
 | `legacy/` | เว็บเดิม เก็บไว้ดูอ้างอิง |
 
 ### สิ่งที่จะทำต่อ
@@ -94,7 +98,10 @@ firebase deploy --only hosting   # หลัง build แล้ว (เปลี
 - [ ] เชื่อมโดเมนของร้าน ([#3](https://github.com/Joeboontoub/kkt-service/issues/3))
 - [ ] ทดสอบบนมือถือจริง Safari และ Firefox ([#4](https://github.com/Joeboontoub/kkt-service/issues/4))
 
-ร่วมพัฒนา: อ่าน [CONTRIBUTING.md](CONTRIBUTING.md) · สำหรับ AI agent: [AGENTS.md](AGENTS.md)
+### สัญญาอนุญาต
+โค้ดใช้สัญญาอนุญาต [MIT](LICENSE) **ยกเว้นรูปภาพ โลโก้ ชื่อร้าน และข้อมูลของร้าน** ซึ่งเป็นของร้าน KKT งานไฟฟ้า (รายละเอียดอยู่ท้ายไฟล์ LICENSE)
+
+ร่วมพัฒนา: อ่าน [CONTRIBUTING.md](CONTRIBUTING.md) · ความปลอดภัย: [SECURITY.md](SECURITY.md) · สำหรับ AI agent: [AGENTS.md](AGENTS.md)
 
 ---
 
@@ -158,6 +165,7 @@ firebase deploy --only hosting   # after build (changes the live site)
 | `assets/images-original/` | Original photos (not deployed) |
 | `public/images/` | Deployed WebP images |
 | `docs/` | Images used in this README |
+| `.github/` | CI, Dependabot, CODEOWNERS, bilingual PR and issue templates |
 | `legacy/` | The old site, kept for reference |
 
 ### Roadmap
@@ -165,4 +173,8 @@ firebase deploy --only hosting   # after build (changes the live site)
 - [ ] Custom domain ([#3](https://github.com/Joeboontoub/kkt-service/issues/3))
 - [ ] Test on real phones, Safari and Firefox ([#4](https://github.com/Joeboontoub/kkt-service/issues/4))
 
-Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) · AI agents: [AGENTS.md](AGENTS.md)
+### License
+The code is [MIT](LICENSE) licensed, **except the shop's photos, logos, name and content**, which belong to
+ร้าน KKT งานไฟฟ้า (see the end of the LICENSE file).
+
+Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md) · AI agents: [AGENTS.md](AGENTS.md)

@@ -73,7 +73,7 @@ firebase.json       ตั้งค่า hosting: เสิร์ฟ out/, cach
 | animation รองรับ reduce motion และ reveal ทำงานเฉพาะเมื่อมี `html[data-js]` | เคารพผู้ใช้ที่ปิดการเคลื่อนไหว และเนื้อหายังแสดงได้ถ้า JavaScript ล้มเหลว |
 | เนื้อหาอยู่ไฟล์เดียว (`data/site.ts`) | แก้ข้อความ ลิงก์ และรูปได้โดยไม่ต้องแตะโค้ด layout |
 | ไม่ใช้ไลบรารี animation | ไฟล์เว็บเล็ก CSS, canvas และ SVG เพียงพอสำหรับหน้านี้ |
-| README และ CONTRIBUTING มีสองภาษาในไฟล์เดียว | ถ้าแยกไฟล์ ฉบับแปลจะค่อย ๆ ไม่ตรงกัน (เกิดกับ README ภาษาไทยของ supabase และ hayabusa เลิกทำฉบับแปลไปแล้ว) |
+| ทุกอย่างบน GitHub มีสองภาษา (ไทยก่อน แล้วอังกฤษ) และเอกสารใช้ไฟล์เดียวมีสองภาษา | ให้คนที่ไม่เก่งภาษาอังกฤษตามงานได้ทุกขั้น และถ้าแยกไฟล์ ฉบับแปลจะค่อย ๆ ไม่ตรงกัน (เกิดกับ README ภาษาไทยของ supabase และ hayabusa เลิกทำฉบับแปลไปแล้ว) |
 
 ### 4. ขั้นตอนการแก้ไข
 
@@ -84,14 +84,15 @@ firebase.json       ตั้งค่า hosting: เสิร์ฟ out/, cach
    git switch -c feature/short-description   # หรือ fix/…, docs/…, chore/…
    ```
 3. **แก้งาน** ให้มีเรื่องเดียวต่อ PR เพราะ PR เล็กรีวิวได้เร็วกว่า
-4. **ตรวจในเครื่อง** ตอนนี้ยังไม่มีเทสต์อัตโนมัติ จึงใช้คำสั่งเหล่านี้:
+4. **ตรวจในเครื่อง** ตอนนี้ยังไม่มีเทสต์อัตโนมัติ จึงใช้คำสั่งเหล่านี้ (CI จะรันซ้ำให้ทุก PR):
    ```bash
-   npm run check      # lint + ตรวจ type
+   npm run check      # lint + ตรวจ type + ตรวจว่าเอกสารมีครบสองภาษา
    npm run build      # ต้องผ่าน
    ```
    ถ้าแก้ UI ให้เปิดดูที่ความกว้างมือถือ (390px) และเดสก์ท็อป (1440px) และลองเปิดโหมดลดการเคลื่อนไหวด้วย
-5. **Commit** ให้บรรทัดแรกขึ้นต้นด้วยคำกริยาภาษาอังกฤษ ไม่เกิน ~72 ตัวอักษร (`Add LINE button` ไม่ใช่ `update`) และใช้เนื้อหาด้านล่างอธิบายว่า*ทำไม*
-6. **Push แล้วเปิด pull request** template จะถามว่าเปลี่ยนอะไร ทำไม ทดสอบอย่างไร และขอ screenshot ถ้าแก้ UI ใส่ `Closes #<เลข issue>` เพื่อให้ issue ปิดเองเมื่อ merge
+5. **Commit** บรรทัดแรกใช้รูปแบบ `English / ไทย` ขึ้นต้นด้วยคำกริยา รวมไม่เกิน ~72 ตัวอักษร เช่น `Add LINE button / เพิ่มปุ่ม LINE` (ไม่ใช่ `update`) ถ้ายาวเกิน ให้บรรทัดแรกเป็นอังกฤษ แล้วใส่ภาษาไทยเป็นบรรทัดแรกของเนื้อหา เนื้อหาอธิบายว่า*ทำไม* เป็นภาษาไทยก่อนแล้วตามด้วยอังกฤษ
+6. **Push แล้วเปิด pull request** ตั้งชื่อ PR แบบเดียวกับ commit เพราะ PR จะถูก squash และชื่อ PR จะกลายเป็น commit บน `main` template จะถามว่าเปลี่ยนอะไร ทำไม ทดสอบอย่างไร ให้เขียนภาษาไทยก่อน แล้วตามด้วยอังกฤษใต้เส้น `---` และแนบ screenshot ถ้าแก้ UI ใส่ `Closes #<เลข issue>` เพื่อให้ issue ปิดเองเมื่อ merge
+7. **เอกสารสองภาษา** ถ้าแก้ README, CONTRIBUTING หรือ SECURITY ต้องแก้ทั้งสองภาษาใน commit เดียวกัน ถ้าจำนวนหัวข้อสองภาษาไม่เท่ากัน `npm run check` จะไม่ผ่าน
 
 > **Windows:** หยุด `npm run dev` ก่อนรัน `npm ci` หรือลบ `node_modules` เพราะ dev server ล็อกไฟล์ของ Next.js ไว้ ทำให้ `npm ci` ล้มกลางทางและ `node_modules` เสียหาย
 
@@ -99,6 +100,15 @@ firebase.json       ตั้งค่า hosting: เสิร์ฟ out/, cach
 
 - `main` เปลี่ยนได้ผ่าน pull request เท่านั้น อ่าน diff ให้ครบก่อน merge รวมถึงโค้ดที่ AI เขียน
 - ถ้าแก้หน้าตา ให้แนบ screenshot เพื่อให้คนรีวิวเห็นผลโดยไม่ต้องรันเอง
+- **GitHub บังคับกฎเหล่านี้ด้วย ruleset** ไม่ได้มีแค่ในเอกสาร:
+
+  | ตั้งค่า | ทำไม |
+  | --- | --- |
+  | `main`: ต้องผ่าน PR และ CI (`check-build`) ห้าม force push ห้ามลบ ใช้กับผู้ดูแลด้วย | โค้ดที่ lint หรือ build ไม่ผ่านจะเข้า `main` ไม่ได้ ไม่ว่าใครเป็นคนทำ |
+  | จำนวนคน approve ที่ต้องมี: **0** | ตอนนี้มีผู้ดูแลคนเดียว และ GitHub ไม่ให้ approve PR ของตัวเอง ถ้าตั้งเป็น 1 จะ merge ไม่ได้เลย **เมื่อมีคนเข้าทีมเพิ่ม ให้เปลี่ยนเป็น 1** และเปิด "Require review from Code Owners" |
+  | `design/*`: ห้ามลบ ห้าม force push | เป็นดีไซน์อีกสองแบบที่เจ้าของร้านอาจกลับมาเลือก |
+  | merge ได้แบบ squash อย่างเดียว และลบ branch อัตโนมัติหลัง merge | `main` มีหนึ่ง commit ต่อหนึ่งเรื่อง อ่านประวัติได้ง่าย |
+  | Dependabot, secret scanning และ push protection | ดู [SECURITY.md](SECURITY.md) |
 - **การ deploy เป็นขั้นตอนแยก ทำด้วยมือ และเปลี่ยนเว็บจริงทันที** ผู้ดูแลทำหลัง merge แล้ว:
   ```bash
   git switch main && git pull
@@ -172,7 +182,7 @@ an object to `brands` and add its image (see below).
 | Animations respect reduced motion; reveal needs `html[data-js]` | Visitors who turn motion off are respected, and content stays visible if JavaScript fails. |
 | Content in one file (`data/site.ts`) | Text, links and photos can be updated without touching layout code. |
 | No animation library | Keeps the bundle small; CSS, canvas and SVG are enough for this page. |
-| README and CONTRIBUTING are bilingual in one file | Separate translated files drift (supabase's Thai README is out of date; hayabusa dropped its translation). |
+| Everything on GitHub is bilingual (Thai first, then English); docs are one bilingual file | Teammates who are not strong in English can follow every step, and separate translated files drift (supabase's Thai README is out of date; hayabusa dropped its translation). |
 
 ### 4. Making a change
 
@@ -183,16 +193,20 @@ an object to `brands` and add its image (see below).
    git switch -c feature/short-description   # or fix/…, docs/…, chore/…
    ```
 3. **Make the change.** Keep it to one topic; small PRs get reviewed faster.
-4. **Check locally.** There are no automated tests yet, so these are the checks:
+4. **Check locally.** There are no automated tests yet, so these are the checks (CI runs them again on every PR):
    ```bash
-   npm run check      # lint + type check
+   npm run check      # lint + type check + bilingual docs check
    npm run build      # must succeed
    ```
    For UI changes, look at the page at phone width (390px) and desktop width (1440px), and with reduced motion on.
-5. **Commit** with an imperative subject under ~72 characters (`Add LINE button`, not `update`).
-   Use the body to explain _why_.
-6. **Push and open a pull request.** The template asks for what, why, how you tested, and screenshots for UI
-   changes. Write `Closes #<issue>` so the issue closes when the PR merges.
+5. **Commit** with an `English / ไทย` subject, imperative, under ~72 characters in total, e.g.
+   `Add LINE button / เพิ่มปุ่ม LINE` (not `update`). If both do not fit, use an English subject and put the Thai as
+   the first body line. Use the body to explain _why_, in Thai and then English.
+6. **Push and open a pull request.** Title it like a commit: PRs are squash-merged, so the title becomes the commit
+   on `main`. The template asks for what, why and how you tested; write Thai first, then English below the `---`
+   line, and attach screenshots for UI changes. Write `Closes #<issue>` so the issue closes when the PR merges.
+7. **Bilingual docs.** When you change README, CONTRIBUTING or SECURITY, change both languages in the same commit.
+   `npm run check` fails if the two languages do not have the same headings.
 
 > **Windows:** stop `npm run dev` before running `npm ci` or deleting `node_modules`. The dev server locks a Next.js
 > file, so `npm ci` fails half-way and leaves `node_modules` broken.
@@ -201,6 +215,15 @@ an object to `brands` and add its image (see below).
 
 - `main` changes only through pull requests. Read the whole diff before merging, including code written by AI.
 - For visual changes, attach screenshots so reviewers can see the result without running it.
+- **GitHub enforces these rules with rulesets**, not only this document:
+
+  | Setting | Why |
+  | --- | --- |
+  | `main`: pull request and passing CI (`check-build`) required; no force push or deletion; applies to the maintainer too | Code that fails lint or build cannot reach `main`, whoever wrote it. |
+  | Required approvals: **0** | There is one maintainer, and GitHub does not let you approve your own PR, so 1 would block every merge. **When a teammate joins, raise it to 1** and turn on "Require review from Code Owners". |
+  | `design/*`: no deletion or force push | The two alternative designs the owner may come back to. |
+  | Squash merge only; branches deleted after merge | One commit per topic on `main`, so the history is easy to read. |
+  | Dependabot, secret scanning and push protection | See [SECURITY.md](SECURITY.md). |
 - **Deploying is a separate, manual step** that changes the live site, done by the maintainer after merging:
   ```bash
   git switch main && git pull

@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "images": "node scripts/optimize-images.mjs",
-    "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck"
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run check:docs",
+    "check:docs": "node scripts/check-bilingual.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",
