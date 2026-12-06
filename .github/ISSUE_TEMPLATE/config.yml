@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: แจ้งช่องโหว่ด้านความปลอดภัย / Report a security vulnerability
+    url: https://github.com/Joeboontoub/kkt-service/security/advisories/new
+    about: แจ้งแบบส่วนตัว อย่าเปิด issue สาธารณะ / Report privately; do not open a public issue.
+  - name: ติดต่อร้าน (ใช้บริการ) / Contact the shop (for service)
+    url: https://kkt-service.web.app/#contact
+    about: เรื่องงานติดตั้งหรือซ่อม ให้ติดต่อร้านโดยตรง / For installation or repair jobs, contact the shop directly.
