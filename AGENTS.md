@@ -69,11 +69,15 @@ commands on every pull request, and `main` cannot be merged into unless it passe
      If both do not fit, English subject and Thai as the first body line. Commit bodies: Thai, then English.
      PRs are squash-merged, so the PR title becomes the commit subject on `main`.
    - English only: branch names, label names, CI job names, code comments and this file (AGENTS.md).
+     Dependabot PR titles are English only too (Dependabot cannot write Thai); write bilingual comments on them.
    - When you change one language, change the other in the same commit.
    Why: teammates who are not strong in English must be able to follow every change, and separate translated
    files drift out of date (supabase's Thai README did; hayabusa dropped its translation).
    README images live in `docs/`, compressed (each under ~150 KB).
-10. **Do not weaken the repository protection.** Keep CI least-privilege (`permissions: contents: read`), keep
+10. **Keep `typescript` below 7 and `@types/node` on the Node.js major in use (24).** `dependabot.yml` ignores
+   those majors; lift the ignore only together with the fix. Why: typescript-eslint does not support TS 7 yet,
+   and Node types newer than the runtime hide calls to APIs that do not exist at runtime.
+11. **Do not weaken the repository protection.** Keep CI least-privilege (`permissions: contents: read`), keep
    actions pinned to full commit SHAs, and do not remove the `check-build` job, which the `main` ruleset requires.
    Why: the repository is public; a workflow with write permissions or a moved action tag can be abused.
 

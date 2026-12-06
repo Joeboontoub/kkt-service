@@ -7,6 +7,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (CI fails: "does not support TS 7.0").
+      # Remove this once typescript-eslint supports it.
+      - dependency-name: typescript
+        versions: [">=7"]
+      # Types must match the Node.js version the project runs on (24, see ci.yml and CONTRIBUTING).
+      # Newer types would allow APIs that Node 24 lacks. Raise this together with the Node version.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
     groups:
       # One PR for all minor/patch updates instead of one PR per package.
       minor-and-patch:
