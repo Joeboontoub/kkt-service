@@ -58,6 +58,10 @@ for UI changes look at the page at 390px and 1440px wide.
    server locks Next.js's native module, `npm ci` fails half-way and leaves `node_modules` broken.
 8. **Never commit secrets** (`.env*`, service-account JSON, tokens). Why: this repository is public; a leaked key
    has to be rotated.
+9. **README.md and CONTRIBUTING.md are bilingual in one file (Thai first, then English under `<a id="english">`).**
+   When you change one language, change the other in the same commit. This file (AGENTS.md) stays English only.
+   Why: separate translated files drift out of date (supabase's Thai README did; hayabusa dropped its translation).
+   README images live in `docs/`, compressed (each under ~150 KB).
 
 ## Workflow
 
