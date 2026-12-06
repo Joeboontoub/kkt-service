@@ -1,70 +1,67 @@
-import { Phone } from "lucide-react";
-import { brands, shop } from "@/data/site";
-import Showroom from "./Showroom";
+import { Phone, Zap } from "lucide-react";
+import { brands, services, shop } from "@/data/site";
+import CircuitLines from "./CircuitLines";
+import SparkField from "./SparkField";
+
+const stats = [
+  { value: String(brands.length), label: "แบรนด์แอร์ชั้นนำ" },
+  { value: String(services.length), label: "งานบริการครบวงจร" },
+  { value: "ชุมพร", label: "ร้านช่างในพื้นที่" },
+];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-36 sm:pt-48">
-      {/* Showroom ceiling: rows of light panels that get smaller and dimmer
-          towards the back, which reads as depth. */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-16 -z-10 flex animate-flicker flex-col items-center gap-5 sm:top-20 sm:gap-7"
-      >
-        {[
-          { count: 4, w: "w-[14%]", o: "opacity-70" },
-          { count: 5, w: "w-[9%]", o: "opacity-45" },
-          { count: 6, w: "w-[6%]", o: "opacity-25" },
-        ].map((row, r) => (
-          <div key={r} className={`flex w-full justify-center gap-[5%] ${row.o}`}>
-            {Array.from({ length: row.count }).map((_, i) => (
-              <span
-                key={i}
-                className={`h-1 rounded-full bg-white shadow-[0_0_24px_6px_rgb(255_255_255/0.45)] ${row.w}`}
-              />
-            ))}
-          </div>
-        ))}
+    <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20">
+      {/* Moving perspective grid floor */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-30 h-1/2 [perspective:400px]">
+        <div className="absolute inset-x-[-50%] bottom-0 h-[220%] origin-bottom animate-grid [transform:rotateX(72deg)] bg-[linear-gradient(rgb(0_110_255/0.35)_1px,transparent_1px),linear-gradient(90deg,rgb(0_110_255/0.35)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_top,black_10%,transparent_80%)]" />
       </div>
 
-      {/* Ambient light: warm glow from the shop's orange, cool fill from navy. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-20 bg-[radial-gradient(60%_50%_at_50%_0%,rgb(255_255_255/0.12),transparent),radial-gradient(40%_40%_at_85%_30%,rgb(238_93_56/0.25),transparent),linear-gradient(to_bottom,var(--color-navy-700),var(--color-navy-900)_70%)]"
-      />
+      {/* Colour glows */}
+      <div aria-hidden className="absolute -top-40 left-1/2 -z-20 size-[50rem] -translate-x-1/2 rounded-full bg-volt-500/25 blur-[140px]" />
+      <div aria-hidden className="absolute top-1/3 -right-40 -z-20 size-[30rem] rounded-full bg-orchid-500/25 blur-[120px]" />
+      <div aria-hidden className="absolute bottom-0 -left-40 -z-20 size-[26rem] rounded-full bg-ember-500/20 blur-[120px]" />
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_22rem] lg:items-end">
-        <div>
-          <p className="eyebrow">ร้าน KKT งานไฟฟ้า · ชุมพร</p>
-          <h1 className="mt-5 text-[2.6rem] leading-[1.1] font-bold tracking-tight sm:text-7xl">
-            แอร์ {brands.length} แบรนด์
-            <br />
-            ติดตั้งโดย<span className="text-ember-500">มืออาชีพ</span>
-          </h1>
-        </div>
-        <div className="space-y-6">
-          <p className="font-light text-white/70">{shop.description}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href={`tel:${shop.phone}`} className="btn-primary">
-              <Phone className="size-4" aria-hidden />
-              โทรเลย
-            </a>
-            <a href="#works" className="btn-ghost">
-              ดูผลงาน
-            </a>
-          </div>
-        </div>
-      </div>
+      <CircuitLines className="absolute inset-0 -z-10 h-full w-full opacity-70" />
+      <SparkField className="absolute inset-0 -z-10 h-full w-full" />
 
-      {/* The lineup, standing on a glossy floor with a faint perspective grid. */}
-      <div id="showroom" className="relative mt-14 scroll-mt-24 sm:mt-20">
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 -z-10 h-[45%] [perspective:500px]"
-        >
-          <div className="absolute inset-x-[-30%] bottom-0 h-[200%] origin-bottom [transform:rotateX(70deg)] bg-[linear-gradient(rgb(238_93_56/0.18)_1px,transparent_1px),linear-gradient(90deg,rgb(238_93_56/0.18)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_top,black,transparent)]" />
+      <div className="mx-auto w-full max-w-7xl px-5 text-center sm:px-8">
+        <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] px-4 py-2 ring-1 ring-white/10 backdrop-blur">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-volt-400" />
+            <span className="relative inline-flex size-2 rounded-full bg-volt-400" />
+          </span>
+          <span className="label-mono">KKT Electronic World · Chumphon</span>
+        </p>
+
+        <h1 className="mx-auto mt-8 max-w-5xl text-[2.7rem] leading-[1.1] font-bold tracking-tight sm:text-7xl lg:text-8xl">
+          ช่างไฟฟ้า แอร์ กล้อง
+          <br />
+          <span className="text-neon">ครบ จบ ในที่เดียว</span>
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl text-base font-light text-white/65 sm:text-lg">{shop.description}</p>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href={`tel:${shop.phone}`} className="btn-neon">
+            <Phone className="size-4" aria-hidden />
+            โทรเลย {shop.phoneDisplay}
+          </a>
+          <a href="#services" className="btn-ghost">
+            <Zap className="size-4 text-gold-400" aria-hidden />
+            ดูบริการ
+          </a>
         </div>
-        <Showroom />
+
+        <dl className="mx-auto mt-16 grid max-w-3xl grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/[0.03] py-5 ring-1 ring-white/10 backdrop-blur">
+          {stats.map((s) => (
+            <div key={s.label} className="px-2">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-neon font-mono text-3xl font-medium sm:text-4xl">{s.value}</dd>
+              <dd className="mt-1 text-xs text-white/55 sm:text-sm">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

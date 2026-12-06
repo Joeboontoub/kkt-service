@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Prompt } from "next/font/google";
+import { JetBrains_Mono, Prompt } from "next/font/google";
 import { shop } from "@/data/site";
 import "./globals.css";
 
@@ -7,6 +7,14 @@ const prompt = Prompt({
   variable: "--font-prompt",
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "700"],
+  display: "swap",
+});
+
+// Monospace for small technical labels (Latin and digits only).
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -26,14 +34,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b1a",
+  themeColor: "#05060d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the inline script below adds data-js to <html>
     // before React hydrates.
-    <html lang="th" className={prompt.variable} suppressHydrationWarning>
+    <html lang="th" className={`${prompt.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal styles only when JS runs, so content stays
             visible without JavaScript. */}

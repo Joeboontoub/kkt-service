@@ -11,32 +11,50 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   zap: Zap,
 };
 
+// Each service gets one of the shop's colours as its neon accent.
+const accents = [
+  "from-volt-500 to-volt-300 shadow-[0_0_30px_rgb(0_110_255/0.6)]",
+  "from-orchid-500 to-orchid-400 shadow-[0_0_30px_rgb(187_30_140/0.6)]",
+  "from-ember-500 to-ember-400 shadow-[0_0_30px_rgb(238_93_56/0.6)]",
+  "from-gold-400 to-ember-400 shadow-[0_0_30px_rgb(255_196_88/0.5)]",
+  "from-volt-500 to-orchid-500 shadow-[0_0_30px_rgb(0_110_255/0.6)]",
+];
+
+// Bento layout: first card is 2x2, the other four fill the 2x2 beside it.
+const spans = ["lg:col-span-2 lg:row-span-2", "", "", "", ""];
+
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+    <section id="services" className="relative mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
       <SectionTitle
-        eyebrow="บริการของเรา"
-        title="ครบทุกงานระบบในบ้าน"
+        label="02 / Services"
+        title="บริการของเรา"
         aside="บริการด้วยทีมช่างมืออาชีพ วางใจได้ทั้งคุณภาพและราคา"
       />
-      <ul className="border-t border-white/10">
+      <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:auto-rows-[13rem] lg:grid-cols-4">
         {services.map(({ title, detail, icon }, i) => {
           const Icon = icons[icon];
+          const big = i === 0;
           return (
-            <Reveal
-              as="li"
-              key={title}
-              delay={i * 80}
-              className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 border-b border-white/10 py-6 transition-colors hover:bg-white/[0.03] sm:grid-cols-[6rem_1fr_1fr_auto] sm:py-8"
-            >
-              <span className="text-sm tracking-[0.2em] text-white/40 transition group-hover:text-ember-400">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-xl font-bold sm:text-3xl">{title}</h3>
-              <p className="hidden font-light text-white/60 sm:block">{detail}</p>
-              <span className="inline-flex size-12 items-center justify-center rounded-full ring-1 ring-white/15 transition group-hover:bg-ember-500 group-hover:ring-ember-500">
-                <Icon className="size-5" aria-hidden />
-              </span>
+            <Reveal as="li" key={title} delay={i * 80} className={spans[i]}>
+              <div className="neon-card spotlight flex h-full flex-col justify-between gap-8 p-6 sm:p-8">
+                <div className="flex items-start justify-between">
+                  <span
+                    className={`inline-flex items-center justify-center rounded-2xl bg-gradient-to-br text-white ${accents[i]} ${
+                      big ? "size-16" : "size-12"
+                    }`}
+                  >
+                    <Icon className={big ? "size-8" : "size-6"} aria-hidden />
+                  </span>
+                  <span className="label-mono text-white/30!">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <div>
+                  <h3 className={`font-bold ${big ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"}`}>{title}</h3>
+                  <p className={`mt-2 font-light text-white/60 ${big ? "text-base sm:text-lg" : "text-sm"}`}>
+                    {detail}
+                  </p>
+                </div>
+              </div>
             </Reveal>
           );
         })}
