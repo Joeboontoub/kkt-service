@@ -31,11 +31,10 @@ export default function Contact() {
             <FacebookIcon className="size-4 text-volt-400" />
             {shop.facebookName}
           </a>
-          {/* No LINE URL known yet, so the ID is shown as plain text. */}
-          <span className="btn-ghost cursor-default hover:bg-transparent hover:ring-white/20">
+          <a href={shop.lineUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
             <MessageCircle className="size-4 text-gold-400" aria-hidden />
             Line: {shop.lineId}
-          </span>
+          </a>
         </div>
       </Reveal>
     </section>
