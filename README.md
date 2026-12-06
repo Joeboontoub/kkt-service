@@ -3,15 +3,17 @@
 One-page site for ร้าน KKT งานไฟฟ้า (ล้างแอร์ชุมพร). Built with Next.js (App Router, static export),
 React, TypeScript and Tailwind CSS v4, hosted on Firebase Hosting.
 
+Live: https://kkt-service.web.app · How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md) · AI agents: [AGENTS.md](AGENTS.md)
+
 ## Commands
 
 ```bash
-npm install          # first time only
+npm ci               # first time only (stop `npm run dev` first if it is running)
 npm run dev          # local dev server at http://localhost:3000
-npm run lint
+npm run check        # lint + type check
 npm run build        # static site is written to out/
 npm run images       # re-generate WebP images from assets/images-original/
-firebase deploy --only hosting   # after npm run build
+firebase deploy --only hosting   # after npm run build; changes the live site
 ```
 
 ## Where things live
