@@ -10,7 +10,8 @@ export const shop = {
   technician: "ช่างเบล",
   phone: "0937151664",
   phoneDisplay: "093-715-1664",
-  lineId: "@KKTงานไฟฟ้าชุมพร",
+  lineId: "@113antvn",
+  lineUrl: "https://line.me/R/ti/p/@113antvn",
   facebookUrl: "https://www.facebook.com/share/15TB7tTGry/",
   facebookName: "ล้างแอร์ ชุมพร 499฿",
 } as const;
