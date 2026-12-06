@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ล้างแอร์ชุมพร</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+            background-color: #ff977e;
+            color: #333;
+
+        }
+
+        .hero-section {
+            position: relative;
+            /* สำคัญ */
+            z-index: 1;
+            /* ...โค้ดเดิมอื่นๆ ของ hero-section... */
+            padding: 80px 30px 50px;
+            color: #000000;
+            text-align: top left;
+            overflow: hidden;
+            /* เพิ่มเพื่อให้ภาพพื้นหลังที่เบลอไม่ล้นออกไป */
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/ห้องพักภายในพร้อมอุปกรณ์เทคโนโลยี.jpg');
+            /* ใส่ภาพตรงนี้ */
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            filter: blur(3px);
+            /* ปรับค่า 5px เพื่อความเบลอที่ต้องการ */
+            z-index: -1;
+            /* ให้พื้นหลังอยู่ด้านหลังเนื้อหา */
+            transform: scale(1.05);
+            /* อาจจะเพิ่มเล็กน้อยเพื่อไม่ให้เห็นขอบดำจากการเบลอ */
+        }
+
+        .hero-box {
+
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+
+        .popup-box {
+            width: 90%;
+            max-width: 960px;
+            margin: 30px auto;
+            background: rgb(255, 255, 255);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .top-header {
+            background-color: #f7f20060;
+            padding: clamp(0.5rem, 2vw, 1.5rem) clamp(1rem, 4vw, 2rem);
+            border-bottom: 1px solid #ffffff;
+        }
+
+        .top-header .container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+
+        }
+
+        .logo {
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(40px, 10vw, 60px);
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .title-group h1 {
+            font-size: clamp(1rem, 4vw, 1.8rem);
+            margin: 0;
+            color: #444;
+        }
+
+        .title-group p {
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            margin: 0;
+            color: #505050;
+        }
+
+        /* ปุ่ม */
+        .btn {
+            background-color: #000000;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s ease;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #000000ad;
+        }
+
+
+
+        /* ส่วนบริการ */
+        .services,
+        .gallery,
+        .brands,
+        #contact {
+            padding: 20px 20px;
+        }
+
+        .services h2,
+        .gallery h2,
+        .brands h2,
+        #contact h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        /* การ์ดบริการ */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background-color: #f0f0f0;
+            border-radius: 20px;
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.77%;
+            height: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 2.541);
+        }
+
+        .service-box a {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .service-box a img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgb(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+
+        .service-box a img:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-10px);
+        }
+
+        /* แกลเลอรี */
+        .gallery {
+            padding: 50px 20px;
+            /* เพิ่ม padding รอบๆ section */
+            text-align: center;
+            /* จัดเนื้อหาตรงกลาง */
+            background-color: #f8f8f8;
+            /* สีพื้นหลังของส่วน Gallery */
+            background-color: #f7f20060;
+
+        }
+
+        .gallery h3 {
+            text-align: left;
+        }
+
+
+
+        .gallery h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            /* ปรับคอลัมน์อัตโนมัติ */
+            gap: 25px;
+            /* ระยะห่างระหว่างรูปภาพ */
+            max-width: 1200px;
+            /* กำหนดความกว้างสูงสุดของ grid */
+            margin: 0 auto;
+            /* จัด grid ให้อยู่ตรงกลางหน้า */
+
+        }
+
+        .gallery-item {
+            background-color: #eee;
+            border: 2px solid #000000;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgb(0, 0, 0);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            /* เลื่อนขึ้นเมื่อโฮเวอร์ */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            /* เงาเข้มขึ้นและใหญ่ขึ้นเมื่อโฮเวอร์ */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            /* กำหนดความสูงคงที่ของรูปภาพ */
+            object-fit: cover;
+            /* ครอบคลุมพื้นที่โดยไม่เสียสัดส่วน */
+            display: block;
+            /* ลบช่องว่างด้านล่างรูปภาพ */
+            border-radius: 15px 15px 0 0;
+            /* ทำให้มุมบนของรูปภาพโค้งตามกล่อง */
+        }
+
+        /* สไตล์สำหรับคำบรรยายภาพ (ถ้าคุณใช้) */
+        .gallery-item .caption {
+            padding: 15px;
+            font-size: 1.1em;
+            color: #555;
+            background-color: #f0f0f0;
+            text-align: center;
+            border-top: 1px solid #eee;
+
+        }
+
+        /* ติดต่อ */
+        #contact {
+            background: #333;
+            color: white;
+            text-align: left;
+            border-radius: 0 0 30px 30px;
+        }
+
+        #contact h2 {
+            color: #fdf4f0;
+            margin: 10px 0;
+        }
+
+        .services {
+            background-color: #f7f20060;
+        }
+
+        .servicess {
+            color: #000000;
+
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            .service-box h4,
+            .title-group h1 {
+                text-align: left;
+
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-header .container {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .title-group {
+                white-space: normal;
+                line-height: 1.4;
+            }
+
+
+            .title-group h1 {
+                font-size: 1.2rem;
+                margin: 0;
+            }
+
+            .title-group p {
+                font-size: 0.85rem;
+                margin: 0;
+            }
+
+            .title-group h1,
+            .title-group p {
+                word-break: keep-all;
+                overflow-wrap: break-word;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .gallery h2 {
+                font-size: 2em;
+            }
+
+            @media (max-width: 480px) {
+                .gallery-grid {
+                    grid-template-columns: 1fr;
+                    /* 1 คอลัมน์สำหรับมือถือ */
+                    padding: 0 15px;
+                }
+
+                .gallery {
+                    padding: 40px 15px;
+                }
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="popup-box">
+        <header class="top-header">
+            <div class="container">
+                <img src="images/ปกร้าน.jpg" alt="โลโก้ร้าน" class="logo">
+                <div class="title-group">
+                    <h1>ร้าน KKT งานไฟฟ้า</h1>
+                    <p>บริการติดตั้งแอร์ กล้องวงจรปิด ระบบไฟฟ้าภายในบ้าน</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-box">
+                <h1 style="color: rgba(4, 15, 109, 0.938); margin-bottom: 1px;">🛠 ร้าน KKT งานไฟฟ้า</h1>
+                <p style="color: rgb(119, 2, 2); margin-top: 0;"><b>By :</b> ล้างแอร์ชุมพร 499 $</p>
+                <p>จำหน่ายและติดตั้งแอร์บ้าน กล้องวงจรปิด จานดาวเทียม และเดินระบบไฟฟ้าภายในบ้าน
+                    บริการด้วยทีมช่างมืออาชีพ
+                    วางใจได้ทั้งคุณภาพและราคา</p>
+            </div><br>
+            <a class="btn" href=" tel:0937151664">📞 โทรเลย</a>
+        </section>
+
+        <section class="services">
+            <div class="servicess">
+                <h4>📋 ผลิตภัณฑ์ที่เราจำหน่ายและติดตั้ง</h4>
+            </div>
+            <div class="service-grid">
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/18tbBUUjXH/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Panasonic.jpg" alt="Panasonic">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/1BZBh1xYjT/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/DAIKIN1.jpg" alt="DAIKIN">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/16cgVF892D/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Mitsubishi Electric1.jpg" alt="Mitsubishi">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/1FiE5VCNne/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/TCL.jpg" alt="TCL">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/18tfnVapSa/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Samsung.jpg" alt="Samsung">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/18RzF4aQdG/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Haier.jpg" alt="Haier">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/1ATWvB5qLQ/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Carrier.jpg" alt="Carrier">
+                    </a>
+                </div>
+                <div class="service-box">
+                    <a href="https://www.facebook.com/share/p/16JHphSsHf/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/Saijo Denki .jpg" alt="Saijo Denki ">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h3>💼 ตัวอย่างผลงานติดตั้ง</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <h4>ติดตั้งแอร์</h4>
+                    <a href="https://www.facebook.com/share/p/1AbfKk3Zz6/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/ติดตั้งแอร์1.jpg" alt="ติดตั้งแอร์">
+                    </a>
+                </div>
+                <div class="gallery-item">
+                    <h4>ติดตั้งกล้องวงจรปิด</h4>
+                    <a href="https://www.facebook.com/share/p/1AdqtYHYND/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/ติดตั้งกล้องวงจรปิด1.jpg" alt="ติดตั้งกล้องวงจรปิด1">
+                    </a>
+                </div>
+                <div class="gallery-item">
+                    <h4>งานเดินไฟฟ้าภายในบ้าน</h4>
+                    <a href="https://www.facebook.com/share/p/1AZfHDozrq/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/งานเดินไฟฟ้าภายในบ้าน.jpg" alt="งานเดินไฟฟ้าภายในบ้าน">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact -->
+        <section id="contact"">
+            <h2>📞 ติดต่อ..ช่างเบล</h2>
+            <ul>
+            <li>📱 โทร: <a href=" tel:0937151664" style="color: #eee;">093-715-1664</a></li>
+            <li>💬 LINE: @ช่าง..bell</li>
+            <li>📘 Facebook: <a href="https://www.facebook.com/share/15TB7tTGry/" target="_blank"
+                    style="color: #eee;">ล้างแอร์
+                    ชุมพร 499฿</a></li>
+            </ul>
+    </div>
+    </section>
+    </div>
+</body>
+
+</html>
