@@ -1,46 +1,86 @@
-import { Cctv, Droplets, SatelliteDish, Snowflake, Zap, type LucideIcon } from "lucide-react";
-import { services, type ServiceIcon } from "@/data/site";
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { services, shop } from "@/data/site";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
 
-const icons: Record<ServiceIcon, LucideIcon> = {
-  snowflake: Snowflake,
-  droplets: Droplets,
-  cctv: Cctv,
-  satellite: SatelliteDish,
-  zap: Zap,
-};
-
+// Service list on the left; picking one swaps the large job photo on the right.
 export default function Services() {
+  const [active, setActive] = useState(0);
+  const current = services[active];
+
   return (
-    <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
-      <SectionTitle
-        eyebrow="บริการของเรา"
-        title="ครบทุกงานระบบในบ้าน"
-        aside="บริการด้วยทีมช่างมืออาชีพ วางใจได้ทั้งคุณภาพและราคา"
-      />
-      <ul className="border-t border-white/10">
-        {services.map(({ title, detail, icon }, i) => {
-          const Icon = icons[icon];
-          return (
-            <Reveal
-              as="li"
-              key={title}
-              delay={i * 80}
-              className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 border-b border-white/10 py-6 transition-colors hover:bg-white/[0.03] sm:grid-cols-[6rem_1fr_1fr_auto] sm:py-8"
-            >
-              <span className="text-sm tracking-[0.2em] text-white/40 transition group-hover:text-ember-400">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-xl font-bold sm:text-3xl">{title}</h3>
-              <p className="hidden font-light text-white/60 sm:block">{detail}</p>
-              <span className="inline-flex size-12 items-center justify-center rounded-full ring-1 ring-white/15 transition group-hover:bg-ember-500 group-hover:ring-ember-500">
-                <Icon className="size-5" aria-hidden />
-              </span>
-            </Reveal>
-          );
-        })}
-      </ul>
+    <section id="services" className="scroll-mt-20 bg-white py-20 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <SectionTitle
+          title="บริการของเรา และตัวอย่างผลงานจริง"
+          aside="เลือกบริการเพื่อดูภาพผลงานของทีมช่าง KKT"
+        />
+
+        <Reveal className="grid gap-6 lg:grid-cols-[22rem_1fr] lg:gap-10">
+          <div className="flex flex-col justify-between bg-paper p-6 sm:p-10">
+            <div>
+              <p className="text-2xl font-light">{current.title}</p>
+              <p className="mt-3 text-sm leading-relaxed font-light text-muted">{current.detail}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={`tel:${shop.phone}`} className="btn-outline">
+                  <Phone className="size-4" aria-hidden />
+                  สอบถาม
+                </a>
+                {current.workHref && (
+                  <a
+                    href={current.workHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-2.5 text-sm text-muted transition hover:text-ink"
+                  >
+                    ดูผลงานบน Facebook
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <ul className="mt-10 space-y-1">
+              {services.map((s, i) => (
+                <li key={s.title}>
+                  <button
+                    type="button"
+                    aria-pressed={i === active}
+                    onClick={() => setActive(i)}
+                    className={`flex w-full items-center gap-3 py-2 text-left text-sm transition ${
+                      i === active ? "text-ink" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    <span
+                      className={`h-px transition-all ${i === active ? "w-8 bg-ink" : "w-3 bg-muted/50"}`}
+                    />
+                    {s.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative aspect-[4/3] overflow-hidden bg-paper lg:aspect-auto lg:min-h-[34rem]">
+            {services.map((s, i) => (
+              <Image
+                key={s.title}
+                src={s.image}
+                alt={s.title}
+                fill
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className={`object-cover transition duration-700 ${
+                  i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

@@ -1,34 +1,17 @@
 @import "tailwindcss";
 
-/* "Showroom" palette: deep navy and gold from the KKT logo, with the shop's
-   original orange (#ee5d38) as the single accent colour. */
+/* "Light editorial" palette: warm off-white, near-black ink, and the shop's
+   original orange (#ee5d38) kept as a small accent only. */
 @theme {
   --font-sans: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #05080f;
-  --color-navy-900: #070b1a;
-  --color-navy-800: #0c1430;
-  --color-navy-700: #14214a;
-  --color-navy-600: #1f3170;
+  --color-paper: #f6f5f2;
+  --color-ink: #111111;
+  --color-muted: #6b6b6b;
+  --color-line: #e4e2dc;
 
-  --color-ember-300: #ff9a72;
   --color-ember-400: #f47a4d;
   --color-ember-500: #ee5d38;
-  --color-ember-600: #d4461f;
-
-  --color-gold-300: #ffd98a;
-  --color-gold-400: #ffc458;
-
-  --animate-float: float 6s ease-in-out infinite;
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  --animate-flicker: flicker 4s ease-in-out infinite;
-  @keyframes flicker {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.85; }
-  }
 }
 
 @layer base {
@@ -36,44 +19,30 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-navy-900 text-white antialiased;
+    @apply bg-paper text-ink antialiased;
   }
   ::selection {
-    @apply bg-ember-500 text-white;
+    @apply bg-ink text-white;
   }
 }
 
 @layer components {
-  /* Small label above section headings. No letter-spacing: it splits Thai
-     vowel and tone marks away from their consonants. */
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-sm font-medium text-ember-400;
+  .btn-dark {
+    @apply inline-flex items-center gap-2 bg-ink px-7 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-700;
+    box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.6);
   }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-8 bg-ember-500;
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-ink/80 px-5 py-2.5 text-sm font-medium transition hover:bg-ink hover:text-white;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-ember-500 px-7 py-3.5 font-medium text-white transition hover:bg-ember-400;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.12) inset,
-      0 10px 30px -8px rgb(238 93 56 / 0.7);
-  }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white ring-1 ring-white/25 transition hover:bg-white/10;
-  }
-
-  /* Scroll reveal: elements start slightly lowered and transparent;
-     <Reveal> adds data-shown once they enter the viewport. */
-  /* Only hidden when JS is running (html[data-js] is set by an inline script
-     in layout.tsx), so content never disappears if scripts fail. */
+  /* Scroll reveal. Only hidden when JS is running (html[data-js] is set by an
+     inline script in layout.tsx), so content never disappears if scripts fail. */
   [data-js] .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition:
-      opacity 0.8s ease,
-      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.9s ease,
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   [data-js] .reveal[data-shown] {
     opacity: 1;

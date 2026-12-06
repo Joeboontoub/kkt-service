@@ -1,42 +1,45 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { shop } from "@/data/site";
 import FacebookIcon from "./FacebookIcon";
 import Reveal from "./Reveal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_100%,rgb(238_93_56/0.35),transparent),linear-gradient(to_bottom,var(--color-navy-900),var(--color-navy-800))]"
-      />
-      <Reveal className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <p className="eyebrow justify-center">ติดต่อ{shop.technician}</p>
-        <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">
-          ปรึกษาและนัดช่างได้ทันที
-        </h2>
-        <a
-          href={`tel:${shop.phone}`}
-          className="mt-8 inline-block bg-gradient-to-b from-white to-white/60 bg-clip-text text-5xl font-bold tracking-tight text-transparent transition hover:to-ember-300 sm:text-8xl"
-        >
-          {shop.phoneDisplay}
-        </a>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={`tel:${shop.phone}`} className="btn-primary">
+    <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 sm:px-10 sm:py-32">
+      <Reveal className="grid gap-10 border-t border-ink pt-10 lg:grid-cols-[1fr_22rem]">
+        <div>
+          <p className="text-sm text-muted">ติดต่อ{shop.technician}</p>
+          <a
+            href={`tel:${shop.phone}`}
+            className="mt-3 block text-5xl font-light tracking-tight transition hover:text-ember-500 sm:text-8xl"
+          >
+            {shop.phoneDisplay}
+          </a>
+          <a href={`tel:${shop.phone}`} className="btn-dark mt-8">
             <Phone className="size-4" aria-hidden />
-            โทรหา{shop.technician}
+            โทรนัดช่าง
           </a>
-          <a href={shop.facebookUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            <FacebookIcon className="size-4" />
-            {shop.facebookName}
-          </a>
-          {/* No LINE URL known yet, so the ID is shown as plain text. */}
-          <span className="btn-ghost cursor-default hover:bg-transparent">
-            <MessageCircle className="size-4" aria-hidden />
-            Line: {shop.lineId}
-          </span>
         </div>
+
+        <ul className="divide-y divide-line self-end text-sm">
+          <li>
+            <a
+              href={shop.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 py-4 transition hover:text-ember-500"
+            >
+              <FacebookIcon className="size-4" />
+              <span className="flex-1">{shop.facebookName}</span>
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </li>
+          <li className="flex items-center gap-3 py-4">
+            {/* No LINE URL known yet, so the ID is shown as plain text. */}
+            <MessageCircle className="size-4" aria-hidden />
+            <span className="flex-1">Line: {shop.lineId}</span>
+          </li>
+        </ul>
       </Reveal>
     </section>
   );

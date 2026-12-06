@@ -1,19 +1,15 @@
 import Reveal from "./Reveal";
 
 type Props = {
-  eyebrow: string;
   title: string;
   aside?: string;
 };
 
-export default function SectionTitle({ eyebrow, title, aside }: Props) {
+export default function SectionTitle({ title, aside }: Props) {
   return (
-    <Reveal className="mb-12 grid gap-6 sm:mb-16 lg:grid-cols-[1fr_22rem] lg:items-end">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-5xl">{title}</h2>
-      </div>
-      {aside && <p className="font-light text-white/60">{aside}</p>}
+    <Reveal className="mb-10 grid gap-5 sm:mb-14 lg:grid-cols-[1fr_22rem] lg:items-end">
+      <h2 className="max-w-2xl text-3xl leading-tight font-light tracking-tight sm:text-5xl">{title}</h2>
+      {aside && <p className="text-sm leading-relaxed font-light text-muted">{aside}</p>}
     </Reveal>
   );
 }

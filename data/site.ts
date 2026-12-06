@@ -17,12 +17,51 @@ export const shop = {
 
 export type ServiceIcon = "snowflake" | "droplets" | "cctv" | "satellite" | "zap";
 
-export const services: { title: string; detail: string; icon: ServiceIcon }[] = [
-  { title: "ติดตั้งแอร์", detail: "จำหน่ายพร้อมติดตั้งแอร์บ้านแบรนด์ชั้นนำ", icon: "snowflake" },
-  { title: "ล้างแอร์", detail: "ล้างแอร์โดยทีมช่างมืออาชีพ", icon: "droplets" },
-  { title: "กล้องวงจรปิด", detail: "จำหน่ายและติดตั้งกล้องวงจรปิด", icon: "cctv" },
-  { title: "จานดาวเทียม", detail: "จำหน่ายและติดตั้งจานดาวเทียม", icon: "satellite" },
-  { title: "เดินระบบไฟฟ้า", detail: "เดินระบบไฟฟ้าภายในบ้าน", icon: "zap" },
+export type Service = {
+  title: string;
+  detail: string;
+  icon: ServiceIcon;
+  /** Photo shown for this service. */
+  image: string;
+  /** Facebook post with an example job, if there is one. */
+  workHref?: string;
+};
+
+export const services: Service[] = [
+  {
+    title: "ติดตั้งแอร์",
+    detail: "จำหน่ายพร้อมติดตั้งแอร์บ้านแบรนด์ชั้นนำ",
+    icon: "snowflake",
+    image: "/images/work-ac-install.webp",
+    workHref: "https://www.facebook.com/share/p/1919R2XkfM/",
+  },
+  {
+    title: "ล้างแอร์",
+    detail: "ล้างแอร์โดยทีมช่างมืออาชีพ",
+    icon: "droplets",
+    image: "/images/work-ac-cleaning.webp",
+    workHref: "https://www.facebook.com/share/p/18ubGcmMEC/",
+  },
+  {
+    title: "กล้องวงจรปิด",
+    detail: "จำหน่ายและติดตั้งกล้องวงจรปิด",
+    icon: "cctv",
+    image: "/images/work-cctv.webp",
+    workHref: "https://www.facebook.com/share/p/1AdqtYHYND/",
+  },
+  {
+    title: "จานดาวเทียม",
+    detail: "จำหน่ายและติดตั้งจานดาวเทียม",
+    icon: "satellite",
+    image: "/images/hero.webp",
+  },
+  {
+    title: "เดินระบบไฟฟ้า",
+    detail: "เดินระบบไฟฟ้าภายในบ้าน",
+    icon: "zap",
+    image: "/images/work-electrical.webp",
+    workHref: "https://www.facebook.com/share/p/1AZfHDozrq/",
+  },
 ];
 
 export const brands = [

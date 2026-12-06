@@ -7,9 +7,9 @@ export default function FloatingCall() {
     <a
       href={`tel:${shop.phone}`}
       aria-label={`โทร ${shop.phoneDisplay}`}
-      className="fixed right-5 bottom-5 z-50 inline-flex size-15 animate-float items-center justify-center rounded-full bg-ember-500 text-white shadow-[0_12px_30px_-6px_rgb(238_93_56/0.8)] ring-1 ring-white/30 sm:hidden"
+      className="fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_12px_30px_-8px_rgb(0_0_0/0.6)] sm:hidden"
     >
-      <Phone className="size-6" aria-hidden />
+      <Phone className="size-5" aria-hidden />
     </a>
   );
 }
