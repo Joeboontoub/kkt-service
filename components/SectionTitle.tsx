@@ -1,22 +1,19 @@
+import Reveal from "./Reveal";
+
 type Props = {
-  emoji: string;
+  eyebrow: string;
   title: string;
-  subtitle?: string;
+  aside?: string;
 };
 
-export default function SectionTitle({ emoji, title, subtitle }: Props) {
+export default function SectionTitle({ eyebrow, title, aside }: Props) {
   return (
-    <div className="relative mb-8">
-      <h2 className="flex items-center gap-3 text-2xl font-bold drop-shadow sm:text-3xl">
-        <span
-          aria-hidden
-          className="inline-flex size-11 items-center justify-center rounded-2xl bg-white/20 text-xl ring-1 ring-white/30"
-        >
-          {emoji}
-        </span>
-        {title}
-      </h2>
-      {subtitle && <p className="mt-2 font-light opacity-85">{subtitle}</p>}
-    </div>
+    <Reveal className="mb-12 grid gap-6 sm:mb-16 lg:grid-cols-[1fr_22rem] lg:items-end">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-5xl">{title}</h2>
+      </div>
+      {aside && <p className="font-light text-white/60">{aside}</p>}
+    </Reveal>
   );
 }

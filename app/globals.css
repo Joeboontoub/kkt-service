@@ -1,36 +1,33 @@
 @import "tailwindcss";
 
-/* Brand palette kept from the original site, with lighter/darker steps
-   so sections can use gradients instead of flat fills. */
+/* "Showroom" palette: deep navy and gold from the KKT logo, with the shop's
+   original orange (#ee5d38) as the single accent colour. */
 @theme {
   --font-sans: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
 
+  --color-navy-950: #05080f;
+  --color-navy-900: #070b1a;
+  --color-navy-800: #0c1430;
+  --color-navy-700: #14214a;
+  --color-navy-600: #1f3170;
+
   --color-ember-300: #ff9a72;
   --color-ember-400: #f47a4d;
-  --color-ember-500: #ee5d38; /* original page background */
-  --color-ember-700: #b8361a;
-
-  --color-orchid-400: #d9409f;
-  --color-orchid-500: #bb1e8c; /* original header */
-  --color-orchid-700: #7d1260;
-
-  --color-olive-300: #d6d21c;
-  --color-olive-400: #bdb900;
-  --color-olive-500: #a09d00; /* original section background */
-  --color-olive-700: #646200;
-
-  --color-volt-400: #3d8eff;
-  --color-volt-500: #006eff; /* original contact block */
-  --color-volt-700: #003f99;
+  --color-ember-500: #ee5d38;
+  --color-ember-600: #d4461f;
 
   --color-gold-300: #ffd98a;
-  --color-gold-400: #ffc458; /* original link colour */
-  --color-gold-500: #f0a92b;
+  --color-gold-400: #ffc458;
 
   --animate-float: float 6s ease-in-out infinite;
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
+  }
+  --animate-flicker: flicker 4s ease-in-out infinite;
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
   }
 }
 
@@ -39,44 +36,58 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-ember-500 text-neutral-900 antialiased;
+    @apply bg-navy-900 text-white antialiased;
+  }
+  ::selection {
+    @apply bg-ember-500 text-white;
   }
 }
 
 @layer components {
-  /* Raised panel: gradient + inner top highlight + layered drop shadow. */
-  .panel {
-    @apply relative overflow-hidden rounded-[2rem] p-6 sm:p-10;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      inset 0 -1px 0 rgb(0 0 0 / 0.15),
-      0 2px 4px rgb(0 0 0 / 0.08),
-      0 12px 24px -6px rgb(0 0 0 / 0.25),
-      0 32px 64px -16px rgb(0 0 0 / 0.35);
+  /* Small label above section headings. No letter-spacing: it splits Thai
+     vowel and tone marks away from their consonants. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-sm font-medium text-ember-400;
   }
-  /* Soft glossy sheen across the top of a panel. */
-  .panel::before {
+  .eyebrow::before {
     content: "";
-    @apply pointer-events-none absolute inset-x-0 top-0 h-1/2;
-    background: linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent);
+    @apply h-px w-8 bg-ember-500;
   }
 
-  .card-lift {
-    @apply transition duration-300 ease-out hover:-translate-y-2;
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ember-500 px-7 py-3.5 font-medium text-white transition hover:bg-ember-400;
     box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.15),
-      0 10px 20px -4px rgb(0 0 0 / 0.35);
+      0 0 0 1px rgb(255 255 255 / 0.12) inset,
+      0 10px 30px -8px rgb(238 93 56 / 0.7);
   }
-  .card-lift:hover {
-    box-shadow:
-      0 2px 4px rgb(0 0 0 / 0.15),
-      0 24px 40px -8px rgb(0 0 0 / 0.45);
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white ring-1 ring-white/25 transition hover:bg-white/10;
+  }
+
+  /* Scroll reveal: elements start slightly lowered and transparent;
+     <Reveal> adds data-shown once they enter the viewport. */
+  /* Only hidden when JS is running (html[data-js] is set by an inline script
+     in layout.tsx), so content never disappears if scripts fail. */
+  [data-js] .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-js] .reveal[data-shown] {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  [data-js] .reveal {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

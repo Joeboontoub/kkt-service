@@ -2,26 +2,41 @@ import Image from "next/image";
 import { Phone } from "lucide-react";
 import { shop } from "@/data/site";
 
+const nav = [
+  { href: "#showroom", label: "แบรนด์แอร์" },
+  { href: "#services", label: "บริการ" },
+  { href: "#works", label: "ผลงาน" },
+  { href: "#contact", label: "ติดต่อ" },
+];
+
 export default function Header() {
   return (
-    <header className="sticky top-3 z-40">
-      <div className="panel flex items-center gap-4 bg-gradient-to-br from-orchid-400 via-orchid-500 to-orchid-700 p-3! sm:p-4!">
-        <Image
-          src="/images/logo.webp"
-          alt="โลโก้ร้าน KKT"
-          width={64}
-          height={64}
-          preload
-          className="size-12 rounded-full object-cover shadow-lg ring-2 ring-gold-400/80 sm:size-14"
-        />
-        <div className="min-w-0 flex-1 text-white">
-          <p className="text-base font-bold leading-tight sm:text-xl">⚡{shop.name}⚡</p>
-          <p className="hidden truncate text-sm font-light text-white/85 sm:block">{shop.tagline}</p>
-        </div>
-        <a
-          href={`tel:${shop.phone}`}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-950 px-4 py-2 text-sm font-medium text-white shadow-lg ring-1 ring-white/15 transition hover:bg-neutral-800"
-        >
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-navy-900/60 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:h-20 sm:px-8">
+        <a href="#top" className="flex items-center gap-3">
+          <Image
+            src="/images/logo.webp"
+            alt=""
+            width={44}
+            height={44}
+            preload
+            className="size-10 rounded-full object-cover ring-1 ring-gold-400/60 sm:size-11"
+          />
+          <span className="leading-tight">
+            <span className="block text-base font-bold tracking-wide">KKT งานไฟฟ้า</span>
+            <span className="block text-[11px] font-light text-white/60">{shop.byline}</span>
+          </span>
+        </a>
+
+        <nav className="ml-auto hidden items-center gap-8 text-sm text-white/70 md:flex">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} className="transition hover:text-white">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a href={`tel:${shop.phone}`} className="btn-primary ml-auto px-5! py-2.5! text-sm md:ml-0">
           <Phone className="size-4" aria-hidden />
           <span className="hidden sm:inline">{shop.phoneDisplay}</span>
           <span className="sm:hidden">โทร</span>

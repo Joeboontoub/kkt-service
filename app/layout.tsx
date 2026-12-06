@@ -26,12 +26,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ee5d38",
+  themeColor: "#070b1a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="th" className={prompt.variable}>
+    // suppressHydrationWarning: the inline script below adds data-js to <html>
+    // before React hydrates.
+    <html lang="th" className={prompt.variable} suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JS runs, so content stays
+            visible without JavaScript. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );
