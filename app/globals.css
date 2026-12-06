@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Brand palette kept from the original site, with lighter/darker steps
+   so sections can use gradients instead of flat fills. */
+@theme {
+  --font-sans: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ember-300: #ff9a72;
+  --color-ember-400: #f47a4d;
+  --color-ember-500: #ee5d38; /* original page background */
+  --color-ember-700: #b8361a;
+
+  --color-orchid-400: #d9409f;
+  --color-orchid-500: #bb1e8c; /* original header */
+  --color-orchid-700: #7d1260;
+
+  --color-olive-300: #d6d21c;
+  --color-olive-400: #bdb900;
+  --color-olive-500: #a09d00; /* original section background */
+  --color-olive-700: #646200;
+
+  --color-volt-400: #3d8eff;
+  --color-volt-500: #006eff; /* original contact block */
+  --color-volt-700: #003f99;
+
+  --color-gold-300: #ffd98a;
+  --color-gold-400: #ffc458; /* original link colour */
+  --color-gold-500: #f0a92b;
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ember-500 text-neutral-900 antialiased;
+  }
+}
+
+@layer components {
+  /* Raised panel: gradient + inner top highlight + layered drop shadow. */
+  .panel {
+    @apply relative overflow-hidden rounded-[2rem] p-6 sm:p-10;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(0 0 0 / 0.15),
+      0 2px 4px rgb(0 0 0 / 0.08),
+      0 12px 24px -6px rgb(0 0 0 / 0.25),
+      0 32px 64px -16px rgb(0 0 0 / 0.35);
+  }
+  /* Soft glossy sheen across the top of a panel. */
+  .panel::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-1/2;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent);
+  }
+
+  .card-lift {
+    @apply transition duration-300 ease-out hover:-translate-y-2;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.15),
+      0 10px 20px -4px rgb(0 0 0 / 0.35);
+  }
+  .card-lift:hover {
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.15),
+      0 24px 40px -8px rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
